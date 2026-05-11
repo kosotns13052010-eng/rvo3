@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажёр: Социальное развитие, воспитание, обучение</title>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.16/index.css" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #1E3A5F;
+            --teal: #00B4D8;
+            --light-teal: #90E0EF;
+            --white: #FFFFFF;
+            --light-gray: #F0F4F8;
+            --dark-gray: #2D3E50;
+            --soft-green: #4CAF50;
+            --soft-red: #E76F51;
+            --soft-yellow: #F4A261;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-gray);
+            color: var(--dark-gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--deep-blue), #2a5298);
+            color: var(--white);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header-reset {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .header-reset:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .progress-section {
+            background: var(--white);
+            padding: 16px 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: var(--deep-blue);
+            font-weight: 500;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: #e0e7ef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--teal), var(--light-teal));
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .main-container {
+            flex: 1;
+            max-width: 760px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .mentor-section {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mentor-avatar {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--teal), var(--deep-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,180,216,0.3);
+        }
+
+        .mentor-avatar svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--white);
+        }
+
+        .mentor-speech {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--teal);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .mentor-label {
+            font-weight: 600;
+            color: var(--deep-blue);
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .question-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question-label {
+            font-size: 13px;
+            color: var(--teal);
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .question-text {
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            margin-bottom: 24px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--light-gray);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 15px;
+            color: var(--dark-gray);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--teal);
+            background: #e8f7fa;
+        }
+
+        .option-btn.selected {
+            border-color: var(--teal);
+            background: #e8f7fa;
+        }
+
+        .option-btn.correct {
+            border-color: var(--soft-green);
+            background: #e8f5e9;
+        }
+
+        .option-btn.incorrect {
+            border-color: var(--soft-red);
+            background: #fde8e4;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #b0bec5;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .option-btn.selected .option-radio {
+            border-color: var(--teal);
+        }
+
+        .option-btn.selected .option-radio::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--teal);
+            border-radius: 50%;
+        }
+
+        .option-btn.correct .option-radio {
+            border-color: var(--soft-green);
+            background: var(--soft-green);
+        }
+
+        .option-btn.correct .option-radio::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .option-btn.incorrect .option-radio {
+            border-color: var(--soft-red);
+            background: var(--soft-red);
+        }
+
+        .option-btn.incorrect .option-radio::after {
+            content: '✕';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--deep-blue), #2a5298);
+            color: var(--white);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            box-shadow: 0 4px 12px rgba(30,58,95,0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-teal {
+            background: linear-gradient(135deg, var(--teal), #0096c7);
+            color: var(--white);
+        }
+
+        .btn-teal:hover:not(:disabled) {
+            box-shadow: 0 4px 12px rgba(0,180,216,0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-hint {
+            background: linear-gradient(135deg, var(--soft-yellow), #e76f51);
+            color: var(--white);
+        }
+
+        .btn-hint:hover:not(:disabled) {
+            box-shadow: 0 4px 12px rgba(244,162,97,0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, var(--soft-green), #388e3c);
+            color: var(--white);
+        }
+
+        .btn-green:hover:not(:disabled) {
+            box-shadow: 0 4px 12px rgba(76,175,80,0.3);
+            transform: translateY(-1px);
+        }
+
+        .feedback-section {
+            margin-top: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-correct {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 4px solid var(--soft-green);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: #2e7d32;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .feedback-incorrect {
+            background: linear-gradient(135deg, #fde8e4, #fdd);
+            border-left: 4px solid var(--soft-red);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: #c62828;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .hint-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30,58,95,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .hint-modal {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        .hint-modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hint-modal-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+        }
+
+        .hint-modal .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .final-screen {
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .final-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .final-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 12px;
+        }
+
+        .final-subtitle {
+            font-size: 16px;
+            color: var(--dark-gray);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .final-score {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 8px;
+        }
+
+        .final-score-label {
+            font-size: 14px;
+            color: #78909c;
+            margin-bottom: 32px;
+        }
+
+        .final-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .welcome-screen {
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 16px;
+        }
+
+        .welcome-text {
+            font-size: 16px;
+            color: var(--dark-gray);
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .concept-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .concept-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .concept-card-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .concept-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--deep-blue);
+            margin-bottom: 6px;
+        }
+
+        .concept-card-desc {
+            font-size: 13px;
+            color: #78909c;
+            line-height: 1.4;
+        }
+
+        .start-screen {
+            background: linear-gradient(135deg, var(--deep-blue), #2a5298);
+            border-radius: 16px;
+            padding: 24px;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+
+        .start-screen h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .start-screen p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 12px 16px;
+            }
+            .header-title {
+                font-size: 15px;
+            }
+            .main-container {
+                padding: 16px 12px;
+            }
+            .question-card {
+                padding: 20px 16px;
+            }
+            .mentor-avatar {
+                width: 44px;
+                height: 44px;
+            }
+            .mentor-avatar svg {
+                width: 24px;
+                height: 24px;
+            }
+            .final-title {
+                font-size: 22px;
+            }
+            .final-score {
+                font-size: 36px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .action-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-title">🎓 Тренажёр: Развитие · Воспитание · Обучение</div>
+        <button class="header-reset" onclick="resetTrainer()">⟲ Начать заново</button>
+    </div>
+    <div class="progress-section" id="progressSection" style="display:none;">
+        <div class="progress-info">
+            <span class="progress-text" id="progressText">Вопрос 1 из 15</span>
+            <span class="progress-text" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+    </div>
+    <div class="main-container" id="mainContainer"></div>
+
+    <script>
+        const STORAGE_KEY = 'pedagogyTrainer_v1';
+
+        const concepts = {
+            development: {
+                name: 'Социальное развитие',
+                icon: '🌱',
+                key: 'что изменилось в человеке с возрастом'
+            },
+            upbringing: {
+                name: 'Социальное воспитание',
+                icon: '💎',
+                key: 'ради чего? ценности и смыслы'
+            },
+            learning: {
+                name: 'Социальное обучение',
+                icon: '🔧',
+                key: 'как? конкретные навыки и алгоритмы'
+            }
+        };
+
+        const questions = [
+            {
+                id: 1,
+                type: 'definition',
+                text: 'Какой процесс отвечает на вопрос «Что меняется в человеке с возрастом?»',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'development',
+                correctFeedback: 'Верно! Это социальное развитие, потому что речь идёт о естественных изменениях, которые происходят с человеком по мере взросления. Отлично!',
+                incorrectFeedback: {
+                    upbringing: 'Не совсем так. Воспитание формирует ценности и отношение к миру, а не описывает возрастные изменения. Подумай: что меняется само по себе, с возрастом?',
+                    learning: 'Это не обучение. Обучение — это передача конкретных навыков и алгоритмов. А здесь речь о том, что меняется в человеке с возрастом. Попробуй ещё раз!'
+                }
+            },
+            {
+                id: 2,
+                type: 'definition',
+                text: 'Какой процесс отвечает на вопрос «Какими способами действовать в социальной ситуации?»',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'learning',
+                correctFeedback: 'Правильно! Это социальное обучение, потому что оно даёт конкретные способы и алгоритмы действий. Молодец!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Развитие описывает изменения, но не даёт инструкций «как действовать». Здесь речь именно о способах действий. Попробуй снова!',
+                    upbringing: 'Почти, но не точно. Воспитание формирует ценности — «ради чего действовать?». А здесь вопрос «как?», то есть о конкретных способах. Какой процесс даёт алгоритмы?'
+                }
+            },
+            {
+                id: 3,
+                type: 'situation',
+                text: 'Ребёнок выучил вежливые слова, но произносит их без желания и искренности. Чего не хватает в его воспитании?',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'upbringing',
+                correctFeedback: 'Верно! Это вопрос социального воспитания, потому что речь идёт об отношении и искренности, а не просто о знании слов. Отлично!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Развитие — это возрастные изменения, а здесь проблема в формировании отношения к словам. Подумай: какой процесс формирует ценности и искренность?',
+                    learning: 'Это не обучение. Ребёнок уже выучил слова (обучение прошло). Проблема в том, что нет внутренней потребности быть вежливым. Какой процесс формирует отношение и ценности?'
+                }
+            },
+            {
+                id: 4,
+                type: 'situation',
+                text: 'Педагог спрашивает учеников: «Почему важно помогать другим?» Какой процесс он использует?',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'upbringing',
+                correctFeedback: 'Правильно! Это социальное воспитание, потому что педагог обсуждает ценности и смыслы — «ради чего мы помогаем другим?». Молодец!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Педагог не говорит об изменениях с возрастом, а обсуждает ценности. Подумай: какой процесс формирует отношение к помощи другим?',
+                    learning: 'Это не обучение. Педагог не передаёт конкретный алгоритм, а обсуждает смыслы и ценности. Какой процесс отвечает на вопрос «ради чего?»'
+                }
+            },
+            {
+                id: 5,
+                type: 'action',
+                text: 'На занятии педагог проводит ролевую игру, тренируя формулу отказа: «Спасибо, но я не могу, потому что…» Это пример:',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'learning',
+                correctFeedback: 'Верно! Это социальное обучение, потому что педагог даёт конкретный алгоритм действий — формулу отказа, и дети отрабатывают её на практике. Отлично!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Здесь нет описания возрастных изменений — это конкретное действие педагога по передаче навыка. Попробуй ещё раз!',
+                    upbringing: 'Это не воспитание. Хотя речь о социальной ситуации, педагог не обсуждает ценности, а даёт конкретную формулу. Какой процесс обучает алгоритмам?'
+                }
+            },
+            {
+                id: 6,
+                type: 'situation',
+                text: 'За год ребёнок стал более ответственным: сам готовит уроки, помогает дома, без напоминаний. О каком процессе речь?',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'development',
+                correctFeedback: 'Правильно! Это социальное развитие, потому что описаны долговременные изменения в характере ребёнка, которые произошли за определённое время. Молодец!',
+                incorrectFeedback: {
+                    upbringing: 'Это не воспитание. Хотя воспитание могло повлиять, здесь описан результат — изменения, которые уже произошли в ребёнке. Развитие — это то, что изменилось.',
+                    learning: 'Это не обучение. Ребёнок не выучил конкретный алгоритм — он стал другим, более ответственным. Какой процесс описывает изменения в человеке?'
+                }
+            },
+            {
+                id: 7,
+                type: 'action',
+                text: 'Педагог своим примером показывает уважение к старшим: здоровается, уступает место, вежливо обращается. Какой процесс это иллюстрирует?',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'upbringing',
+                correctFeedback: 'Верно! Это социальное воспитание, потому что педагог формирует ценности и отношение через личный пример. Дети видят, как важно уважать старших. Отлично!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Педагог не описывает изменения с возрастом, а показывает пример поведения. Какой процесс формирует ценности через пример?',
+                    learning: 'Это не обучение. Педагог не даёт алгоритм или инструкцию, а показывает ценностное отношение своим примером. Какой процесс отвечает за формирование ценностей?'
+                }
+            },
+            {
+                id: 8,
+                type: 'action',
+                text: 'На тренинге педагог разбирает алгоритм активного слушания: «Посмотри в глаза, кивни, перефразиру». Это:',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'learning',
+                correctFeedback: 'Правильно! Это социальное обучение, потому что педагог передаёт конкретный алгоритм — пошаговую технику активного слушания. Молодец!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Здесь описан конкретный приём, а не возрастные изменения. Попробуй ещё раз!',
+                    upbringing: 'Это не воспитание. Педагог не обсуждает ценности, а даёт чёткий алгоритм действий. Какой процесс передаёт конкретные навыки?'
+                }
+            },
+            {
+                id: 9,
+                type: 'situation',
+                text: 'Подросток перестал бояться выступать на сцене и теперь уверенно рассказывает перед классом. О каком процессе речь?',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'development',
+                correctFeedback: 'Верно! Это социальное развитие, потому что произошла внутренняя трансформация — подросток стал увереннее. Это изменение, которое произошло с ним. Отлично!',
+                incorrectFeedback: {
+                    upbringing: 'Это не воспитание. Здесь описано изменение в самом подростке, а не формирование ценностей. Подумай: что изменилось в человеке?',
+                    learning: 'Это не обучение. Подросток не выучил конкретный навык — он изменился внутренне, стал увереннее. Какой процесс описывает такие изменения?'
+                }
+            },
+            {
+                id: 10,
+                type: 'action',
+                text: 'Педагог проводит беседу на тему «Что такое совесть?». Дети обсуждают, делятся мнениями. Это пример:',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'upbringing',
+                correctFeedback: 'Правильно! Это социальное воспитание, потому что обсуждение нравственных понятий формирует ценности и отношение к миру. Молодец!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Педагог не описывает изменения с возрастом, а формирует нравственные ориентиры. Попробуй ещё раз!',
+                    learning: 'Это не обучение. Нет конкретного алгоритма или навыка — есть обсуждение ценностей и смыслов. Какой процесс формирует нравственные ориентиры?'
+                }
+            },
+            {
+                id: 11,
+                type: 'action',
+                text: 'Дети отрабатывают технику «Я-сообщений» в парах: «Я чувствую… когда ты… потому что…». Это:',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'learning',
+                correctFeedback: 'Верно! Это социальное обучение, потому что дети осваивают конкретную технику — формулу «Я-сообщения» с чёткой структурой. Отлично!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Здесь описана конкретная техника, а не естественное изменение с возрастом. Попробуй ещё раз!',
+                    upbringing: 'Это не воспитание. Хотя техника помогает в общении, здесь дети осваивают конкретный алгоритм. Какой процесс передаёт конкретные формулы и навыки?'
+                }
+            },
+            {
+                id: 12,
+                type: 'situation',
+                text: 'Ребёнок научился ждать своей очереди, не требуя напоминаний. О каком процессе это свидетельствует?',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'development',
+                correctFeedback: 'Правильно! Это социальное развитие, потому что ребёнок изменился — стал более терпеливым и самостоятельным. Это устойчивое изменение в его поведении. Молодец!',
+                incorrectFeedback: {
+                    upbringing: 'Это не воспитание. Хотя воспитание могло способствовать, здесь описан результат — изменение в самом ребёнке. Подумай: что изменилось?',
+                    learning: 'Это не обучение. Ребёнок не просто выучил правило, а внутренне изменился — стал терпеливее. Какой процесс описывает внутренние изменения?'
+                }
+            },
+            {
+                id: 13,
+                type: 'age',
+                text: 'В 6 лет педагог сначала формирует ценность сотрудничества, а потом уже учит правилам игры. Какой процесс доминирует на первом этапе?',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'upbringing',
+                correctFeedback: 'Верно! В младшем возрасте доминирует социальное воспитание — сначала формируем ценности и отношение, потом уже передаём конкретные правила. Отлично!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Здесь описано действие педагога — он формирует ценности, а не описывает естественные изменения. Попробуй ещё раз!',
+                    learning: 'Это не обучение. На первом этапе педагог не передаёт алгоритм, а формирует ценность сотрудничества. Какой процесс формирует ценности?'
+                }
+            },
+            {
+                id: 14,
+                type: 'age',
+                text: 'В 15 лет подростки лучше воспринимают конкретные социальные навыки и техники коммуникации. Какой процесс становится ведущим?',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'learning',
+                correctFeedback: 'Правильно! В подростковом возрасте ведущим становится социальное обучение — подростки готовы осваивать конкретные техники и алгоритмы общения. Молодец!',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Здесь речь о том, какой процесс использует педагог, а не о естественных изменениях. Подумай: что подростки осваивают?',
+                    upbringing: 'Это не воспитание. Подростки в этом возрасте лучше воспринимают конкретные навыки и техники, а не абстрактные ценности. Какой процесс передаёт алгоритмы?'
+                }
+            },
+            {
+                id: 15,
+                type: 'situation',
+                text: 'Педагог хвалит ученика за искреннюю заботу о однокласснике, а не только за хороший результат. Что он формирует?',
+                options: ['development', 'upbringing', 'learning'],
+                correct: 'upbringing',
+                correctFeedback: 'Верно! Это социальное воспитание, потому что педагог формирует ценность — заботу о других, искренность, внимание к людям. Отлично! 🎉',
+                incorrectFeedback: {
+                    development: 'Это не развитие. Педагог не описывает изменения с возрастом, а целенаправленно формирует ценностное отношение. Попробуй ещё раз!',
+                    learning: 'Это не обучение. Педагог не передаёт конкретный навык, а формирует ценность — заботу и искренность. Какой процесс формирует ценности?'
+                }
+            }
+        ];
+
+        const hintMessages = [
+            'Обрати внимание: обучение отвечает на вопрос «как?», воспитание — на вопрос «ради чего?», развитие — на вопрос «что изменилось?» 🤔',
+            'Подумай: если описан конкретный алгоритм или формула — это обучение. Если речь о ценностях и смыслах — воспитание. Если описаны изменения — развитие.',
+            'Ключевой вопрос: что делает педагог? Передаёт навык (обучение), формирует ценности (воспитание) или описывает изменения (развитие)?',
+            'Вспомни: обучение — это «как делать», воспитание — «почему это важно», развитие — «что стало другим».',
+            'Если видишь слова «научился», «освоил», «формула», «алгоритм» — скорее всего это обучение. Если «ценности», «смыслы», «отношение» — воспитание. Если «стал», «изменился», «вырос» — развитие.'
+        ];
+
+        let currentState = {
+            currentQuestion: 0,
+            answeredCorrectly: [],
+            totalCorrect: 0,
+            attempts: {},
+            started: false,
+            finished: false,
+            lastSelectedOption: null,
+            showNext: false,
+            hintUsed: false
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    currentState = { ...currentState, ...parsed };
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(currentState));
+            } catch (e) {}
+        }
+
+        function resetTrainer() {
+            if (confirm('Вы уверены, что хотите начать заново? Весь прогресс будет потерян.')) {
+                localStorage.removeItem(STORAGE_KEY);
+                currentState = {
+                    currentQuestion: 0,
+                    answeredCorrectly: [],
+                    totalCorrect: 0,
+                    attempts: {},
+                    started: false,
+                    finished: false,
+                    lastSelectedOption: null,
+                    showNext: false,
+                    hintUsed: false
+                };
+                render();
+            }
+        }
+
+        function selectOption(optionKey) {
+            if (currentState.showNext) return;
+            currentState.lastSelectedOption = optionKey;
+            const q = questions[currentState.currentQuestion];
+            const isCorrect = optionKey === q.correct;
+
+            if (!currentState.attempts[currentState.currentQuestion]) {
+                currentState.attempts[currentState.currentQuestion] = 0;
+            }
+            currentState.attempts[currentState.currentQuestion]++;
+
+            if (isCorrect) {
+                if (!currentState.answeredCorrectly.includes(currentState.currentQuestion)) {
+                    currentState.answeredCorrectly.push(currentState.currentQuestion);
+                    currentState.totalCorrect++;
+                }
+                currentState.showNext = true;
+            }
+
+            saveState();
+            render();
+        }
+
+        function goNext() {
+            currentState.currentQuestion++;
+            currentState.lastSelectedOption = null;
+            currentState.showNext = false;
+            currentState.hintUsed = false;
+
+            if (currentState.currentQuestion >= questions.length) {
+                currentState.finished = true;
+            }
+
+            saveState();
+            render();
+        }
+
+        function showHint() {
+            const overlay = document.createElement('div');
+            overlay.className = 'hint-modal-overlay';
+            overlay.onclick = (e) => {
+                if (e.target === overlay) overlay.remove();
+            };
+
+            const hintIndex = currentState.currentQuestion % hintMessages.length;
+            const hintText = hintMessages[hintIndex];
+
+            overlay.innerHTML = `
+                <div class="hint-modal">
+                    <div class="hint-modal-title">💡 Подсказка</div>
+                    <div class="hint-modal-text">${hintText}</div>
+                    <button class="btn btn-primary" onclick="this.closest('.hint-modal-overlay').remove();">Понятно, спасибо!</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            currentState.hintUsed = true;
+            saveState();
+        }
+
+        function downloadResults() {
+            let text = 'РЕЗУЛЬТАТЫ ТРЕНАЖЁРА\n';
+            text += 'Социальное развитие · Воспитание · Обучение\n';
+            text += '═'.repeat(50) + '\n\n';
+            text += `Дата: ${new Date().toLocaleDateString('ru-RU')}\n`;
+            text += `Правильных ответов: ${currentState.totalCorrect} из ${questions.length}\n`;
+            text += `Процент: ${Math.round((currentState.totalCorrect / questions.length) * 100)}%\n\n`;
+            text += '─'.repeat(50) + '\n';
+            text += 'ДЕТАЛИ ОТВЕТОВ\n';
+            text += '─'.repeat(50) + '\n\n';
+
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                const correctConcept = concepts[q.correct];
+                const wasCorrect = currentState.answeredCorrectly.includes(i);
+                const attemptCount = currentState.attempts[i] || 0;
+
+                text += `Вопрос ${i + 1}: ${q.text}\n`;
+                text += `Правильный ответ: ${correctConcept.name}\n`;
+                text += `Попыток: ${attemptCount}\n`;
+                text += `Результат: ${wasCorrect ? '✓ Верно' : '✕ Не отвечено'}\n`;
+                text += '\n';
+            }
+
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'результаты_тренажёра.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function render() {
+            const container = document.getElementById('mainContainer');
+            const progressSection = document.getElementById('progressSection');
+
+            if (!currentState.started) {
+                progressSection.style.display = 'none';
+                container.innerHTML = renderWelcome();
+                return;
+            }
+
+            progressSection.style.display = 'block';
+            updateProgress();
+
+            if (currentState.finished) {
+                container.innerHTML = renderFinalScreen();
+                return;
+            }
+
+            container.innerHTML = renderQuestion();
+        }
+
+        function renderWelcome() {
+            return `
+                <div class="welcome-screen">
+                    <div style="font-size:56px; margin-bottom:16px;">🦉</div>
+                    <h1 class="welcome-title">Добро пожаловать в тренажёр!</h1>
+                    <p class="welcome-text">
+                        Этот тренажёр поможет тебе научиться различать три ключевых понятия педагогической психологии:
+                    </p>
+                    <div class="concept-cards">
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🌱</div>
+                            <div class="concept-card-title">Социальное развитие</div>
+                            <div class="concept-card-desc">Что меняется в человеке с возрастом</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">💎</div>
+                            <div class="concept-card-title">Социальное воспитание</div>
+                            <div class="concept-card-desc">Формирование ценностей, смыслов, отношения</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-card-icon">🔧</div>
+                            <div class="concept-card-title">Социальное обучение</div>
+                            <div class="concept-card-desc">Передача конкретных навыков и алгоритмов</div>
+                        </div>
+                    </div>
+                    <div class="start-screen">
+                        <h2>👋 Привет! Я твой наставник</h2>
+                        <p>Я буду задавать вопросы, а ты выбирай правильный ответ. Не бойся ошибаться — при ошибке я объясню, в чём дело, и дам попробовать снова. Удачи!</p>
+                    </div>
+                    <button class="btn btn-teal" style="font-size:18px; padding:16px 40px;" onclick="startTrainer()">Начать тренажёр →</button>
+                </div>
+            `;
+        }
+
+        function startTrainer() {
+            currentState.started = true;
+            saveState();
+            render();
+        }
+
+        function updateProgress() {
+            const progressText = document.getElementById('progressText');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressBar = document.getElementById('progressBar');
+
+            const answered = currentState.answeredCorrectly.length;
+            const total = questions.length;
+            const percent = Math.round((answered / total) * 100);
+
+            progressText.textContent = `Вопрос ${currentState.currentQuestion + 1} из ${total}`;
+            progressPercent.textContent = `${percent}%`;
+            progressBar.style.width = `${percent}%`;
+        }
+
+        function renderQuestion() {
+            const q = questions[currentState.currentQuestion];
+            const selected = currentState.lastSelectedOption;
+            const isCorrect = selected === q.correct;
+            const attempts = currentState.attempts[currentState.currentQuestion] || 0;
+            const isAnswered = currentState.showNext;
+
+            const typeLabels = {
+                definition: '📖 Определение понятия',
+                situation: '🔍 Анализ ситуации',
+                action: '🎯 Педагогическое действие',
+                age: '📊 Соотнесение с возрастом'
+            };
+
+            let optionsHTML = '';
+            for (const opt of q.options) {
+                const concept = concepts[opt];
+                let cls = 'option-btn';
+                if (isAnswered && opt === q.correct) cls += ' correct';
+                else if (selected === opt && !isCorrect) cls += ' incorrect';
+                else if (selected === opt) cls += ' selected';
+
+                const disabled = isAnswered ? 'disabled' : '';
+
+                optionsHTML += `
+                    <button class="${cls}" ${disabled} onclick="selectOption('${opt}')">
+                        <div class="option-radio"></div>
+                        <span>${concept.icon} ${concept.name}</span>
+                    </button>
+                `;
+            }
+
+            let feedbackHTML = '';
+            if (isAnswered) {
+                feedbackHTML = `
+                    <div class="feedback-section">
+                        <div class="feedback-correct">
+                            ✅ ${q.correctFeedback}
+                        </div>
+                    </div>
+                `;
+            } else if (selected && !isCorrect) {
+                const feedback = q.incorrectFeedback[selected] || 'Не совсем так. Попробуй ещё раз!';
+                feedbackHTML = `
+                    <div class="feedback-section">
+                        <div class="feedback-incorrect">
+                            ❌ ${feedback}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const nextBtnHTML = isAnswered ? `
+                <div class="action-buttons" style="margin-top:16px;">
+                    <button class="btn btn-green" onclick="goNext()">
+                        ${currentState.currentQuestion < questions.length - 1 ? 'Далее →' : 'Посмотреть результат 🎉'}
+                    </button>
+                </div>
+            ` : '';
+
+            return `
+                <div class="mentor-section">
+                    <div class="mentor-avatar">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="32" cy="34" rx="22" ry="20" fill="#fff"/>
+                            <circle cx="24" cy="28" r="6" fill="#1E3A5F"/>
+                            <circle cx="40" cy="28" r="6" fill="#1E3A5F"/>
+                            <circle cx="24" cy="28" r="3" fill="#00B4D8"/>
+                            <circle cx="40" cy="28" r="3" fill="#00B4D8"/>
+                            <path d="M29 38 Q32 42 35 38" stroke="#F4A261" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <polygon points="32,42 29,47 35,47" fill="#F4A261"/>
+                            <path d="M18 14 Q22 8 32 10 Q42 8 46 14" stroke="#1E3A5F" stroke-width="2" fill="none"/>
+                            <circle cx="16" cy="16" r="3" fill="#00B4D8"/>
+                            <circle cx="48" cy="16" r="3" fill="#00B4D8"/>
+                            <path d="M22 14 L18 16 L20 10Z" fill="#00B4D8"/>
+                            <path d="M42 14 L46 16 L44 10Z" fill="#00B4D8"/>
+                            <path d="M10 42 Q8 52 18 50" stroke="#1E3A5F" stroke-width="2" fill="none"/>
+                            <path d="M54 42 Q56 52 46 50" stroke="#1E3A5F" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="mentor-speech">
+                        <div class="mentor-label">Наставник говорит:</div>
+                        <div>«${getMentorIntro(attempts, isAnswered)}»</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-label">${typeLabels[q.type]}</div>
+                    <div class="question-text">${q.text}</div>
+                    <div class="options-list">
+                        ${optionsHTML}
+                    </div>
+                    <div class="action-buttons">
+                        ${!isAnswered ? `<button class="btn btn-hint" onclick="showHint()">💡 Подсказка</button>` : ''}
+                    </div>
+                    ${nextBtnHTML}
+                    ${feedbackHTML}
+                </div>
+            `;
+        }
+
+        function getMentorIntro(attempts, isAnswered) {
+            if (isAnswered) {
+                return 'Отличная работа! Ты правильно определил(а) понятие.';
+            }
+            if (attempts === 0) {
+                return 'Давай разберём этот вопрос вместе. Выбери правильный вариант!';
+            }
+            if (attempts === 1) {
+                return 'Не расстраивайся! Подумай ещё раз — обрати внимание на ключевые слова в вопросе.';
+            }
+            return 'Давай ещё раз попробуем! Вспомни подсказку: «как?», «ради чего?» или «что изменилось?».';
+        }
+
+        function renderFinalScreen() {
+            const percent = Math.round((currentState.totalCorrect / questions.length) * 100);
+            let emoji = '🎉';
+            let message = '';
+
+            if (percent === 100) {
+                emoji = '🏆';
+                message = 'Превосходно! Ты безупречно ответил(а) на все вопросы!';
+            } else if (percent >= 80) {
+                emoji = '🌟';
+                message = 'Отличный результат! Ты прекрасно разбираешься в понятиях!';
+            } else if (percent >= 60) {
+                emoji = '👍';
+                message = 'Хороший результат! Ещё немного практики — и будет отлично!';
+            } else {
+                emoji = '💪';
+                message = 'Не переживай! Попробуй пройти ещё раз — с каждым разом будет лучше!';
+            }
+
+            return `
+                <div class="final-screen">
+                    <div class="final-icon">${emoji}</div>
+                    <h1 class="final-title">Тренажёр пройден!</h1>
+                    <p class="final-subtitle">${message}</p>
+                    <div class="final-score">${currentState.totalCorrect}/${questions.length}</div>
+                    <div class="final-score-label">правильных ответов (${percent}%)</div>
+                    <div class="final-buttons">
+                        <button class="btn btn-teal" onclick="downloadResults()">📥 Скачать результат</button>
+                        <button class="btn btn-primary" onclick="resetTrainer()">🔄 Пройти заново</button>
+                    </div>
+                    <div style="margin-top:32px; text-align:left; background:#fff; border-radius:16px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                        <h3 style="color:#1E3A5F; margin-bottom:16px; font-size:16px;">📋 Сводка ответов:</h3>
+                        ${generateSummary()}
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateSummary() {
+            let html = '';
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                const wasCorrect = currentState.answeredCorrectly.includes(i);
+                const concept = concepts[q.correct];
+                const attempts = currentState.attempts[i] || 0;
+
+                html += `
+                    <div style="display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #eee;">
+                        <span style="font-size:20px;">${wasCorrect ? '✅' : '⬜'}</span>
+                        <div style="flex:1;">
+                            <div style="font-size:13px; color:#2D3E50; line-height:1.4;">${q.text.substring(0, 80)}${q.text.length > 80 ? '...' : ''}</div>
+                            <div style="font-size:12px; color:#78909c; margin-top:2px;">Ответ: ${concept.name} · Попыток: ${attempts}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            return html;
+        }
+
+        // Initialize
+        const hasSavedState = loadState();
+        render();
+    </script>
+</body>
+</html>
+
